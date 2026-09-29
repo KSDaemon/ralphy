@@ -459,7 +459,9 @@ if [ "$COMMAND" = "cleanup" ] || [ "$COMMAND" = "finish" ] || [ "$COMMAND" = "cl
     echo ""
     echo "Committing cleanup..."
     git add .ralph/prd.json .ralph/progress.txt 2>/dev/null || true
-    if ! git commit -m "chore: cleanup ralphy PRD and progress files"; then
+    if git diff --cached --quiet; then
+      echo "Nothing to commit (PRD files git-ignored), skipping commit."
+    elif ! git commit -m "chore: cleanup ralphy PRD and progress files"; then
       echo "Commit failed (possibly due to pre-commit hooks with auto-fixes)."
       echo "Re-staging files and retrying commit..."
       git add .ralph/ 2>/dev/null || true
@@ -751,7 +753,9 @@ if [ "$PRD_EXISTS" = false ]; then
 
   # Get PRD title for commit message
   PRD_TITLE=$(jq -r '.description // "New task"' "$PRD_FILE" 2>/dev/null || echo "New task")
-  if ! git commit -m "feat: add PRD for $PRD_TITLE"; then
+  if git diff --cached --quiet; then
+    echo "Nothing to commit (PRD files unchanged or git-ignored), skipping commit."
+  elif ! git commit -m "feat: add PRD for $PRD_TITLE"; then
     echo "Commit failed (possibly due to pre-commit hooks with auto-fixes)."
     echo "Re-staging files and retrying commit..."
     git add .ralph/ 2>/dev/null || true
@@ -817,7 +821,9 @@ for i in $(seq 1 $MAX_ITERATIONS); do
         git add "$PRD_FILE" "$PROGRESS_FILE" 2>/dev/null || true
       }
       git add .ralph/prd.json .ralph/progress.txt 2>/dev/null || true
-      if ! git commit -m "chore: cleanup ralphy PRD and progress files"; then
+      if git diff --cached --quiet; then
+        echo "Nothing to commit (PRD files git-ignored), skipping commit."
+      elif ! git commit -m "chore: cleanup ralphy PRD and progress files"; then
         echo "Commit failed (possibly due to pre-commit hooks with auto-fixes)."
         echo "Re-staging files and retrying commit..."
         git add .ralph/ 2>/dev/null || true
