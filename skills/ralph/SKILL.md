@@ -108,10 +108,10 @@ For stories with testable logic, also include:
 
 ### For stories that change UI, also include:
 ```
-"Verify in browser using dev-browser skill"
+"Verify in browser using an available browser tool"
 ```
 
-Frontend stories are NOT complete until visually verified. Ralphy will use the dev-browser skill to navigate to the page, interact with the UI, and confirm changes work.
+Frontend stories are not complete until visually verified. Ralphy will use an available browser tool to navigate to the page, interact with the UI, and confirm changes work.
 
 ---
 
@@ -211,7 +211,7 @@ Add ability to mark tasks with different statuses.
         "Each task card shows colored status badge",
         "Badge colors: gray=pending, blue=in_progress, green=done",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using an available browser tool"
       ],
       "priority": 2,
       "passes": false,
@@ -226,7 +226,7 @@ Add ability to mark tasks with different statuses.
         "Changing status saves immediately",
         "UI updates without page refresh",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using an available browser tool"
       ],
       "priority": 3,
       "passes": false,
@@ -240,7 +240,7 @@ Add ability to mark tasks with different statuses.
         "Filter dropdown: All | Pending | In Progress | Done",
         "Filter persists in URL params",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using an available browser tool"
       ],
       "priority": 4,
       "passes": false,
@@ -275,6 +275,6 @@ Before writing prd.json, verify:
 - [ ] Each story is completable in one iteration (small enough)
 - [ ] Stories are ordered by dependency (schema to backend to UI)
 - [ ] Every story has "Typecheck passes" as criterion
-- [ ] UI stories have "Verify in browser using dev-browser skill" as criterion
+- [ ] UI stories have "Verify in browser using an available browser tool" as criterion
 - [ ] Acceptance criteria are verifiable (not vague)
 - [ ] No story depends on a later story
